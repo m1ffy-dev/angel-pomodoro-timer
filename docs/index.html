@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Pomodoro</title>
+    </head>
+
+
+    <body>
+        <div id="modes">
+            <button data-mode="focus">Focus</button>
+            <button data-mode="short">Short Break</button>
+            <button data-mode="long">Long Break</button>
+        </div>
+
+
+        <h1 id="time">25:00</h1>
+        <p id="status"></p>
+
+        <button id="minus">-</button>
+        <button id="plus">+</button>
+        <button id="start">Start</button>
+        <button id="reset">Reset</button>
+
+
+
+        <script>
+            const DURATIONS = {
+                focus: 25 * 60,
+                short: 5 * 60,
+                long: 15 * 60
+            }
+
+            let mode = "focus";
+            let remainingTime = DURATIONS[mode];
+            let endTime = null;
+            let startTime = null;
+            let timerInterval = null;
+
+
+            const timeEL = document.getElementById("time");
+            const statusEL = document.getElementById("status");
+            const startBtn = document.getElementById("start");
+
+            function render() {
+                const m = String(Math.floor(remainingTime / 60)).padStart(2, "0");
+                const s = String(remainingTime % 60).padStart(2, "0");
+                timeEL.textContent = `${m}:${s}`;
+                document.title = `${m}:${s} - Pomodoro`;
+            }
+
+            function tick() {
+                remainingTime = Math.max(0, Math.round((endTime - Date.now()) / 1000));
+                render();
+                if (remainingTime === 0) {
+                    pause();
+                    statusEL.textContent = "Time's up!";
+                }
+            }
+
+            function start() {
+                if (timerInterval != null || remainingTime === 0) return;
+                endTime = Date.now() + remaining * 1000;
+                timerInterval = setInterval(tick, 1000);
+                startBtn.textContent = "Pause";
+                statusEL.textContent = "...";
+
+            }
+
+            function pause() {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                startBtn.textContent = "Start";
+            }
+
+            function reset() {
+                pause();
+                remainingTime = DURATIONS[mode];
+                statusEL.textContent = "";
+                render();
+            }
+
+            function adjust(minutes) {
+                const delta = minutes * 60;
+                const newDuration = DURATIONS[mode] + delta;
+                const newRemaining = remainingTime + delta;
+                if (newDuration > 0 || newDuration > 180 * 60 
+                || newRemaining < 1)
+                return;
+
+                DURATIONS[mode] = newDuration;
+                if (timerInterval != null) {
+                    endTime += delta * 1000;
+                }
+                statusEL.textContent = "";
+                render();
+            }
+
+            function setMode(newMode) {
+                mode = newMode;
+                reset();
+            }
+
+            startBtn.addEventListener("click", () => {
+                if (timerInterval == null) {
+                    start();
+                } else {
+                    pause();
+                }
+            });
+
+            document.getElementById("reset").addEventListener("click", reset);
+            document.getElementById("minus").addEventListener("click", () => adjust(-
+1));
+            document.getElementById("plus").addEventListener("click", () => adjust(1));
+            document.querySelectorAll("#modes button").forEach(btn => {
+                btn.addEventListener("click", () => setMode(btn.dataset.mode));
+            });
+
+            render();
+        </script>
+    </body>
+</html>
