@@ -5,8 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Pomodoro</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link href="https://fonts.googleapis.com/css2!?family=IM+Fell+English:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
-
+        <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
         <style>
             body {
                 margin: 0;
@@ -26,6 +25,14 @@
                 background-attachment: fixed;
                }
 
+               .adjust {
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                gap: 16px;
+                margin-top: 60px;
+               }
+
                #plus, #minus {
                 width: 92px;
                 height: 85px;
@@ -39,7 +46,8 @@
                 font-family: IM Fell English, serif;
                 font-style: italic;
                 font-size: 1.5rem;
-                color: #fff;
+                color: #3a3a3a;
+                text-shadow: none;
 
 
                 filter:
@@ -57,7 +65,7 @@
                     drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
                }
 
-               
+
         </style>
 
     </head>
@@ -74,8 +82,11 @@
         <h1 id="time">25:00</h1>
         <p id="status"></p>
 
-        <button id="minus" aria-label="Remove one minute">-</button>
-        <button id="plus" aria-label="Add one minute">+</button>
+        <div class="adjust">
+            <button id="minus" aria-label="Remove one minute">-</button>
+            <button id="plus" aria-label="Add one minute">+</button>
+        </div>
+
         <button id="start">Start</button>
         <button id="reset">Reset</button>
 
@@ -117,8 +128,8 @@
 
             function start() {
                 if (timerInterval != null || remainingTime === 0) return;
-                endTime = Date.now() + remaining * 1000;
-                timerInterval = setInterval(tick, 1000);
+                endTime = Date.now() + remainingTime * 1000;
+                timerInterval = setInterval(tick, 250);
                 startBtn.textContent = "Pause";
                 statusEL.textContent = "...";
 
@@ -141,17 +152,16 @@
                 const delta = minutes * 60;
                 const newDuration = DURATIONS[mode] + delta;
                 const newRemaining = remainingTime + delta;
-                if (newDuration > 0 || newDuration > 180 * 60 
-                || newRemaining < 1)
-                return;
+                if (newDuration < 60 || newDuration > 180 * 60 || newRemaining < 1) return;
 
                 DURATIONS[mode] = newDuration;
+                remainingTime = newRemaining;
                 if (timerInterval != null) {
                     endTime += delta * 1000;
                 }
                 statusEL.textContent = "";
                 render();
-            }
+                }
 
             function setMode(newMode) {
                 mode = newMode;
