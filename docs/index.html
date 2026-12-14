@@ -5,8 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Pomodoro</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
-        <style>
+        <link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">        <style>
             body {
                 margin: 0;
                 min-height: 100vh;
@@ -25,17 +24,75 @@
                 background-attachment: fixed;
                }
 
-               .adjust {
+               #modes {
+                position: relative;
                 display: flex;
                 flex-direction: row;
                 justify-content: center;
                 gap: 16px;
-                margin-top: 60px;
+                top: 60px;
+                }
+
+                #modes button {
+                    position: relative;
+                    top: 90px;
+                    width: 90px;
+                    height: 72px;
+                    border: none;
+                    cursor: pointer;
+                    padding: 0 20px 10px;
+
+                    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29.6'%3E%3Cpath fill='white' d='M23.6 0c-3.4 0-6.3 2.7-7.6 5.6C14.7 2.7 11.8 0 8.4 0 3.8 0 0 3.8 0 8.4c0 9.4 9.5 11.5 16 21.2 6.5-9.7 16-11.8 16-21.2C32 3.8 28.2 0 23.6 0z'/%3E%3C/svg%3E") center / contain no-repeat;
+
+                    font-family: "Allura", cursive;
+                    font-size: 1rem;
+                    line-height: 0.9;
+                    color: #3a3a3a;
+                    text-shadow: none;
+
+                    filter:
+                        drop-shadow(0 0 5px rgba(255, 255, 255, 0.9))
+                        drop-shadow(0 0 22px rgba(255, 255, 255, 0.5))
+                        drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+                    transition: transform 0.1s ease, filter 0.1s ease;
+                    }
+
+                #modes button:hover {
+                    transform: scale(1.08);
+                    filter:
+                        drop-shadow(0 0 7px rgba(255, 255, 255, 1))
+                        drop-shadow(0 0 22px rgba(255, 255, 255, 0.8))
+                        drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+                }
+
+
+                #time {
+                    position: relative;
+                    top: 50px;
+                    font-family: "Allura", cursive;
+                    font-size: 8rem;       /* raise or lower to taste */
+                    font-weight: normal;
+                    margin: 100px 0 0;
+                    color: #fff;
+                    text-shadow:
+                        0 0 10px rgba(255, 255, 255, 0.8),
+                        0 0 30px rgba(255, 255, 255, 0.4),
+                        0 2px 6px rgba(0, 0, 0, 0.35);
+                }
+               
+
+               .adjust {
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                gap: 40px;
+                margin-top: 30px;
+                margin-bottom: 20px;
                }
 
                #plus, #minus {
-                width: 92px;
-                height: 85px;
+                width: 64px;
+                height: 59px;
                 border: none;
                 cursor: pointer;
                 padding: 0 0 8px;
@@ -43,10 +100,10 @@
                 background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 29.6'%3E%3Cpath fill='white' d='M23.6 0c-3.4 0-6.3 2.7-7.6 5.6C14.7 2.7 11.8 0 8.4 0 3.8 0 0 3.8 0 8.4c0 9.4 9.5 11.5 16 21.2 6.5-9.7 16-11.8 16-21.2C32 3.8 28.2 0 23.6 0z'/%3E%3C/svg%3E") center / contain no-repeat;
 
 
-                font-family: IM Fell English, serif;
+                font-family: "Allura", cursive;
                 font-style: italic;
                 font-size: 1.5rem;
-                color: #3a3a3a;
+                color: #676464;
                 text-shadow: none;
 
 
@@ -56,7 +113,9 @@
                     drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
                 transition: transform 0.1s ease, filter 0.1s ease;
                }
-               
+
+
+              
                #plus:hover, #minus:hover {
                 transform: scale(1.08);
                 filter:
@@ -64,6 +123,47 @@
                     drop-shadow(0 0 22px rgba(255, 255, 255, 0.8))
                     drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
                }
+
+
+
+               .controls {
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                gap: 40px;
+                margin-top: 10px;
+               }
+
+               #start, #reset {
+                width: 220px;
+                height: 100px;
+                border: none;
+                cursor: pointer;
+                padding: 24px 0 0;
+
+                background: url(wing.png) center / cover no-repeat;
+
+                font-family: "Allura", cursive;
+                font-style: italic;
+                font-size: 1.5rem;
+                color: #676464;
+                text-shadow: none;
+
+                filter:
+                    drop-shadow(0 0 5px rgba(255, 255, 255, 0.9))
+                    drop-shadow(0 0 22px rgba(255, 255, 255, 0.5))
+                    drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+                    transition: transform 0.1s ease, filter 0.1s ease;
+               }
+
+
+               #start:hover, #reset:hover {
+                transform: scale(1.08);
+                filter:
+                    drop-shadow(0 0 7px rgba(255, 255, 255, 1))
+                    drop-shadow(0 0 22px rgba(255, 255, 255, 0.8))
+                    drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+               }    
 
 
         </style>
@@ -79,7 +179,7 @@
         </div>
 
 
-        <h1 id="time">25:00</h1>
+        <h1 id="time">25 : 00</h1>
         <p id="status"></p>
 
         <div class="adjust">
@@ -87,8 +187,12 @@
             <button id="plus" aria-label="Add one minute">+</button>
         </div>
 
-        <button id="start">Start</button>
-        <button id="reset">Reset</button>
+
+        <div class="controls">
+             <button id="start">Start</button>
+            <button id="reset">Reset</button>
+        </div>
+
 
 
 
@@ -131,8 +235,6 @@
                 endTime = Date.now() + remainingTime * 1000;
                 timerInterval = setInterval(tick, 250);
                 startBtn.textContent = "Pause";
-                statusEL.textContent = "...";
-
             }
 
             function pause() {
