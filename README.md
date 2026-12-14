@@ -7,20 +7,20 @@ A dreamy angel-themed Pomodoro timer built with HTML, CSS and JavaScript.
 
 
 
-## Features
+## Features 🪽
 - Focus (25), short break (5) and long break (15) modes
 - Add or remove a minute with the heart buttons, even while the timer is running
 - Start and reset buttons made from a custom feather wings image
 - Script fonts, soft glow effects and a misty snow forest background
 - Accurate timing based on the real clock, so it doesn't drift if the tab is in the background
 
-## Built with
+## Built with 🪽
 HTML, CSS, JavaScript, Google Fonts (Allura), hosted on GitHub Pages
 
-## Run it locally
+## Run it locally 🪽
 Clone the repo and open `docs/index.html` in your browser. No installs needed.
 
-## What I learned
+## What I learned 🪽
 - Styling custom buttons with inline SVG backgrounds and layered `drop-shadow` glows
 - Building a timer from `Date.now()` instead of counting ticks
 - Deploying a static site with GitHub Pages
